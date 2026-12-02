@@ -1,4 +1,4 @@
-package pe.edu.unsch.banco.infraestructura;
+package pe.edu.unsch.banco.infraestructura.salida;
 
 import java.io.FileWriter;
 import java.io.IOException;
@@ -7,7 +7,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.util.Objects;
-import pe.edu.unsch.banco.aplicacion.MovimientoRepository;
+import pe.edu.unsch.banco.aplicacion.puertos.MovimientoRepository;
 
 /** Adaptador de infraestructura que agrega entradas al historial de texto. */
 public final class ArchivoMovimientoRepository implements MovimientoRepository {

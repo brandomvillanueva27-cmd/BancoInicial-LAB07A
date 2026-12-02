@@ -1,18 +1,22 @@
-package pe.edu.unsch.banco.infraestructura;
+package pe.edu.unsch.banco.infraestructura.entrada;
 
 import java.io.UncheckedIOException;
 import java.math.BigDecimal;
 import java.util.Scanner;
 import pe.edu.unsch.banco.aplicacion.CuentaService;
-import pe.edu.unsch.banco.aplicacion.MovimientoRepository;
+import pe.edu.unsch.banco.aplicacion.puertos.CuentaUseCase;
+import pe.edu.unsch.banco.aplicacion.puertos.MovimientoRepository;
+import pe.edu.unsch.banco.infraestructura.salida.ArchivoMovimientoRepository;
+import pe.edu.unsch.banco.infraestructura.salida.MemoriaMovimientoRepository;
 
 /** Presentación por consola: menú, lectura de datos e inyección de dependencias. */
 public final class Main {
     private Main() { }
 
     public static void main(String[] args) {
-        MovimientoRepository repositorio = new ArchivoMovimientoRepository();
-        CuentaService servicio = new CuentaService(repositorio);
+        //MovimientoRepository repository = new ArchivoMovimientoRepository();
+        MovimientoRepository repository = new MemoriaMovimientoRepository();
+        CuentaUseCase servicio = new CuentaService(repository);
 
         System.out.println("ADVERTENCIA: movimientos.txt es solo un historial.");
         System.out.println("La cuenta activa NO se restaura al reiniciar el programa.");

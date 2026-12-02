@@ -2,10 +2,12 @@ package pe.edu.unsch.banco.aplicacion;
 
 import java.math.BigDecimal;
 import java.util.Objects;
+import pe.edu.unsch.banco.aplicacion.puertos.CuentaUseCase;
+import pe.edu.unsch.banco.aplicacion.puertos.MovimientoRepository;
 import pe.edu.unsch.banco.dominio.CuentaBancaria;
 
 /** Casos de uso del sistema bancario. Depende del contrato, no del archivo. */
-public final class CuentaService {
+public final class CuentaService implements CuentaUseCase {
     private final MovimientoRepository movimientoRepository;
     private CuentaBancaria cuenta;
 
@@ -14,6 +16,7 @@ public final class CuentaService {
                 "El repositorio es obligatorio.");
     }
 
+    @Override
     public void registrar(String titular, BigDecimal saldoInicial) {
         if (cuenta != null) {
             throw new IllegalStateException("Ya existe una cuenta activa. No se reemplazará.");
@@ -24,6 +27,7 @@ public final class CuentaService {
         cuenta = nuevaCuenta;
     }
 
+    @Override
     public void depositar(BigDecimal monto) {
         CuentaBancaria actual = obtenerCuenta();
         actual.depositar(monto);
@@ -32,6 +36,7 @@ public final class CuentaService {
                 + " | Saldo actual: S/ " + actual.getSaldo().toPlainString());
     }
 
+    @Override
     public void retirar(BigDecimal monto) {
         CuentaBancaria actual = obtenerCuenta();
         actual.retirar(monto);
@@ -40,14 +45,17 @@ public final class CuentaService {
                 + " | Saldo actual: S/ " + actual.getSaldo().toPlainString());
     }
 
+    @Override
     public String consultarTitular() {
         return obtenerCuenta().getTitular();
     }
 
+    @Override
     public BigDecimal consultarSaldo() {
         return obtenerCuenta().getSaldo();
     }
 
+    @Override
     public boolean tieneCuentaActiva() {
         return cuenta != null;
     }
